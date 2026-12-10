@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root { --bg-primary: #0F172A; --bg-surface: #1E293B; --bg-elevated: #334155; --accent-primary: #6366F1; --accent-secondary: #06B6D4; --success: #10B981; --warning: #F59E0B; --danger: #EF4444; --text-primary: #F8FAFC; --text-muted: #94A3B8; --glass-bg: rgba(30, 41, 59, 0.8); --glass-border: rgba(99, 102, 241, 0.2); }
+* { box-sizing: border-box; }
+body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow: hidden; }
+.glass-card { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+.glass-card-sm { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(8px); border: 1px solid rgba(99, 102, 241, 0.15); border-radius: 12px; }
+.calc-btn { background: rgba(51, 65, 85, 0.8); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 10px; color: var(--text-primary); font-weight: 500; transition: all 0.15s ease; cursor: pointer; user-select: none; }
+.calc-btn:hover { background: rgba(99, 102, 241, 0.3); border-color: var(--accent-primary); transform: translateY(-1px); }
+.calc-btn:active { transform: translateY(0); background: rgba(99, 102, 241, 0.5); }
+.calc-btn-accent { background: linear-gradient(135deg, var(--accent-primary), #818CF8); border: none; color: white; }
+.calc-btn-accent:hover { background: linear-gradient(135deg, #818CF8, var(--accent-primary)); box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+.calc-btn-success { background: linear-gradient(135deg, var(--success), #34D399); border: none; color: white; }
+.mode-tab { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text-muted); transition: all 0.2s ease; cursor: pointer; white-space: nowrap; }
+.mode-tab:hover { color: var(--text-primary); background: rgba(99, 102, 241, 0.1); }
+.mode-tab.active { color: white; background: var(--accent-primary); box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3); }
+.math-display { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 12px; padding: 16px; min-height: 60px; font-size: 1.25rem; overflow-x: auto; }
+.math-input { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 10px; padding: 12px 16px; color: var(--text-primary); font-size: 1rem; font-family: 'JetBrains Mono', 'Fira Code', monospace; width: 100%; outline: none; transition: border-color 0.2s; }
+.math-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+::-webkit-scrollbar { width: 6px; height: 6px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.3); border-radius: 3px; } ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+.history-item { padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; transition: all 0.15s ease; cursor: pointer; }
+.history-item:hover { background: rgba(99, 102, 241, 0.1); border-color: rgba(99, 102, 241, 0.2); }
+.matrix-cell { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 6px; padding: 6px 8px; color: var(--text-primary); text-align: center; width: 60px; font-size: 14px; outline: none; transition: border-color 0.2s; }
+.matrix-cell:focus { border-color: var(--accent-primary); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+.katex { font-size: 1.2em !important; } .math-display .katex { font-size: 1.4em !important; }
+@media (max-width: 768px) { .mode-tab { font-size: 11px; padding: 6px 10px; } .calc-btn { font-size: 12px; padding: 8px; } }
+.plotly-container .js-plotly-plot { border-radius: 12px; overflow: hidden; }
